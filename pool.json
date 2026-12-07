@@ -141,7 +141,7 @@
         },
         {
             "poolId": "靈波反應確認！",
-            "show": 0,
+            "show": 1,
             "monsterRates": [
 {
                     "monsterId": 11323,
