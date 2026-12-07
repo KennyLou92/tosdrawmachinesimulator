@@ -17,6 +17,7 @@
     }
     h1 { text-align: center; }
     .control-panel {
+      position: relative;
       background: #fff;
       padding: 20px;
       border-radius: 8px;
@@ -210,6 +211,18 @@
     .early-tag { color: #28a745; }
     .tag-partner { color: #6f42c1; }
 
+    .cardback-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+    body.no-cardback .flip-all-btn { display: none; }
     .log-right { display: flex; align-items: center; gap: 10px; }
     .flip-all-btn {
       padding: 3px 10px;
@@ -278,6 +291,11 @@
 
   <h1></h1>
   <div class="control-panel">
+    <label class="cardback-toggle">
+      <input type="checkbox" id="showCardBackToggle" checked onchange="onToggleCardBack()">
+      顯示卡背（關閉則直接顯示結果）
+    </label>
+
     <!-- 切換卡池 -->
     <div class="pool-select-container">
       <label for="poolSelect"><b>選擇卡池：</b></label>
@@ -326,6 +344,7 @@
     let partnerList = []; // partner 列表
     let blackgoldList = []; // 使用黑金卡背的怪獸 ID
     let customCardBackKey = null; // pool.json 的 customcardback
+    let showCardBack = true; // 是否顯示卡背
     const cardIndex = new Map(); // pullNumber -> cardData
     let selectedPity = null;
     let autoSwitchEnabled = false;
@@ -595,7 +614,7 @@
 
     // 計算指定批次中 11262 的數量
     function get11262Count(cards) {
-      return cards.filter(card => card.flipped && card.monsterId === 11262).length;
+      return cards.filter(card => isRevealed(card) && card.monsterId === 11262).length;
     }
 
     // 更新與渲染 UI
@@ -659,6 +678,17 @@
       });
     }
 
+    // 關閉卡背時，所有卡片直接視為已翻開
+    function isRevealed(card) {
+      return !showCardBack || card.flipped;
+    }
+
+    function onToggleCardBack() {
+      showCardBack = document.getElementById('showCardBackToggle').checked;
+      document.body.classList.toggle('no-cardback', !showCardBack);
+      updateUI();
+    }
+
     function badgeHTML(n) {
       return `<span class="badge-11262-achieved">🎯 11262 達標 (${n}張)</span>`;
     }
@@ -677,7 +707,7 @@
     function renderCardGridHTML(cards) {
       return cards.map(card => {
         const imgUrl = getMonsterImgUrl(card.monsterId);
-        const backUrl = getCardBackUrl(card.monsterId);
+        const backUrl = showCardBack ? getCardBackUrl(card.monsterId) : '';
         const isGrand = guaranteeMonsterList.includes(card.monsterId);
         const isPartner = partnerList.includes(card.monsterId);
 
@@ -698,7 +728,7 @@
         }
 
         return `
-          <div class="card-wrap ${card.flipped ? 'flipped' : ''}" data-pull="${card.pullNumber}" onclick="flipCard(${card.pullNumber})">
+          <div class="card-wrap ${isRevealed(card) ? 'flipped' : ''}" data-pull="${card.pullNumber}" onclick="flipCard(${card.pullNumber})">
             <div class="card-flip">
               <div class="card-back">${backUrl ? `<img src="${backUrl}" alt="card back">` : ''}</div>
               <div class="card-item card-front ${borderClass}">
@@ -715,7 +745,7 @@
     // 翻開單張卡
     function flipCard(pullNumber) {
       const card = cardIndex.get(pullNumber);
-      if (!card || card.flipped) return;
+      if (!card || !showCardBack || card.flipped) return;
       card.flipped = true;
       const el = document.querySelector(`.card-wrap[data-pull="${pullNumber}"]`);
       if (el) el.classList.add('flipped');
