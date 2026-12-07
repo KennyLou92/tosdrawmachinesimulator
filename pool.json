@@ -139,9 +139,51 @@
             "guaranteemonster" : "11265,11266",
             "selectguaranteemonster" : true
         },
+        {
+            "poolId": "靈波反應確認！",
+            "show": 0,
+            "monsterRates": [
+{
+                    "monsterId": 11323,
+                    "rate": 0.2225
+                },
+                {
+                    "monsterId": 11325,
+                    "rate": 0.2225
+                },
+                {
+                    "monsterId": 11328,
+                    "rate": 0.2225
+                },
+                {
+                    "monsterId": 11329,
+                    "rate": 0.2225
+                },
+                {
+                    "monsterId": 11324,
+                    "rate": 0.045
+                },
+                {
+                    "monsterId": 11326,
+                    "rate": 0.045
+                },
+                {
+                    "monsterId": 11327,
+                    "rate": 0.01
+                },
+                {
+                    "monsterId": 11330,
+                    "rate": 0.01
+                }
+            ],
+			"guaranteecount" : 35,
+            "guaranteemonster" : "11327,11330",
+            "selectguaranteemonster" : true,
+			"datealive":"11323,11325,11328,11329,11324,11326,11327,11330",
+        },
 {
             "poolId": "深淵祭臺",
-            "show": 1,
+            "show": 0,
             "monsterRates": [
                 {
                     "monsterId": 191,
