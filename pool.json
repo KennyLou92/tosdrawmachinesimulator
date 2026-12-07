@@ -143,7 +143,7 @@
             "poolId": "靈波反應確認！",
             "show": 1,
             "monsterRates": [
-{
+                {
                     "monsterId": 11323,
                     "rate": 0.2225
                 },
@@ -179,7 +179,7 @@
 			"guaranteecount" : 35,
             "guaranteemonster" : "11327,11330",
             "selectguaranteemonster" : true,
-			"datealive":"11323,11325,11328,11329,11324,11326,11327,11330",
+			"datealive":"11323,11325,11328,11329,11324,11326,11327,11330"
         },
 {
             "poolId": "深淵祭臺",
