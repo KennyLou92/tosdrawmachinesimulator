@@ -179,7 +179,7 @@
 			"guaranteecount" : 35,
             "guaranteemonster" : "11327,11330",
             "selectguaranteemonster" : true,
-			"datealive":"11323,11325,11328,11329,11324,11326,11327,11330"
+			"customcardback": "datealive"
         },
 {
             "poolId": "深淵祭臺",
